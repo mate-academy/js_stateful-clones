@@ -11,25 +11,34 @@ function transformStateWithClones(state, actions) {
   const REMOVE_PROPERTIES = 'removeProperties';
   const CLEAR = 'clear';
 
-  let currentState = { ...state };
-  const stateHistory = new Array(actions.length).fill(null);
+  const stateHistory = new Array(actions.length + 1).fill(null);
+
+  stateHistory[0] = { ...state };
 
   actions.forEach(({ type, ...rest }, i) => {
+    stateHistory[i + 1] = { ...stateHistory[i] };
+
     switch (type) {
       case ADD_PROPERTIES:
-        Object.assign(currentState, rest.extraData);
+        Object.assign(stateHistory[i + 1], rest.extraData);
         break;
+
       case REMOVE_PROPERTIES:
         rest.keysToRemove.forEach((key) => {
-          delete currentState[key];
+          delete stateHistory[i + 1][key];
         });
         break;
+
       case CLEAR:
-        currentState = {};
+        stateHistory[i + 1] = {};
+        break;
+
+      default:
         break;
     }
-    stateHistory[i] = { ...currentState };
   });
+
+  stateHistory.shift();
 
   return stateHistory;
 }
