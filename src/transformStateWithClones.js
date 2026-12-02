@@ -18,7 +18,6 @@ function transformStateWithClones(state, actions) {
     switch (action.type) {
       case 'addProperties':
         Object.assign(stateClone, action.extraData);
-        stateHistory.push(stateClone);
         break;
 
       case 'removeProperties':
@@ -26,7 +25,6 @@ function transformStateWithClones(state, actions) {
           delete stateClone[key];
         }
 
-        stateHistory.push(stateClone);
         break;
 
       case 'clear':
@@ -34,9 +32,13 @@ function transformStateWithClones(state, actions) {
           delete stateClone[key];
         }
 
-        stateHistory.push(stateClone);
         break;
+
+      default:
+        throw new Error('Unknown action type');
     }
+
+    stateHistory.push(stateClone);
   }
 
   return stateHistory;
