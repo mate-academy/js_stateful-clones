@@ -33,9 +33,11 @@ function transformStateWithClones(state, actions) {
           delete newStateRemoveProp[key];
         }
 
-
         result.push(newStateRemoveProp);
         currentState = newStateRemoveProp;
+        break;
+
+      default:
         break;
     }
   }
