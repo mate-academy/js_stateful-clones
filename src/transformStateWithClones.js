@@ -12,6 +12,7 @@ function transformStateWithClones(state, actions) {
   const sum = [];
 
   for (const action of actions) {
+    let currentState = { ...newState };
     switch (action.type) {
       case 'addProperties':
         Object.assign(newState, action.extraData);
@@ -28,9 +29,11 @@ function transformStateWithClones(state, actions) {
         break;
 
       default:
-        break;
+        throw new Error(`Unknown action type: ${action.type}`);
     }
-    sum.push({ ...newState });
+
+    newState = currentState;
+    sum.push(currentState);
   }
 
   return sum;
