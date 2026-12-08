@@ -8,24 +8,26 @@
  */
 function transformStateWithClones(state, actions) {
   // write code here
+
   let newState = { ...state };
-  const sum = [];
+  const stateHistory = [];
 
   for (const action of actions) {
     let currentState = { ...newState };
+
     switch (action.type) {
       case 'addProperties':
-        Object.assign(newState, action.extraData);
+        Object.assign(currentState, action.extraData);
         break;
 
       case 'removeProperties':
         for (const key of action.keysToRemove) {
-          delete newState[key];
+          delete currentState[key];
         }
         break;
 
       case 'clear':
-        newState = {};
+        currentState = {};
         break;
 
       default:
@@ -33,10 +35,10 @@ function transformStateWithClones(state, actions) {
     }
 
     newState = currentState;
-    sum.push(currentState);
+    stateHistory.push(currentState);
   }
 
-  return sum;
+  return stateHistory;
 }
 
 module.exports = transformStateWithClones;
