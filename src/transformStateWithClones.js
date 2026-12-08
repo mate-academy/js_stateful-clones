@@ -8,36 +8,34 @@
  */
 function transformStateWithClones(state, actions) {
   // write code here
-  let current = JSON.parse(JSON.stringify(state));
-  const result = [];
+  const arrayOfStates = [];
+  let currentState = { ...state };
 
   for (const index in actions) {
-    const next = JSON.parse(JSON.stringify(current));
-    const { type } = actions[index];
+    const nextState = { ...currentState };
 
-    switch (type) {
+    switch (actions[index].type) {
       case 'addProperties':
-        Object.assign(next, actions[index].extraData);
-        break;
-
-      case 'removeProperties':
-        for (const key of actions[index].keysToRemove) {
-          delete next[key];
+        for (const key in actions[index].extraData) {
+          nextState[key] = actions[index].extraData[key];
         }
         break;
-
+      case 'removeProperties':
+        for (const key in actions[index].keysToRemove) {
+          delete nextState[actions[index].keysToRemove[key]];
+        }
+        break;
       case 'clear':
-        for (const key in next) {
-          delete next[key];
+        for (const key in nextState) {
+          delete nextState[key];
         }
         break;
     }
-
-    result.push(next);
-    current = next;
+    arrayOfStates.push(nextState);
+    currentState = nextState;
   }
 
-  return result;
+  return arrayOfStates;
 }
 
 module.exports = transformStateWithClones;
