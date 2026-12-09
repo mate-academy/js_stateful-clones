@@ -17,14 +17,19 @@ function transformStateWithClones(state, actions) {
         break;
 
       case 'addProperties':
-        Object.assign(currentState, action.extraData);
+        currentState = Object.assign({}, currentState, action.extraData);
         break;
 
       case 'removeProperties':
+        currentState = { ...currentState };
+
         for (const key of action.keysToRemove) {
           delete currentState[key];
         }
         break;
+
+      default:
+        throw new Error('Value not found');
     }
 
     stateHistory.push({ ...currentState });
