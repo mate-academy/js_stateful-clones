@@ -7,6 +7,9 @@
  * @return {Object[]}
  */
 function transformStateWithClones(state, actions) {
+   // write code here
+   const result = [];
+  let current = { ...state };
  for (const action of actions) {
   switch (action.type) {
     case 'clear':
@@ -26,11 +29,11 @@ function transformStateWithClones(state, actions) {
       break;
 
     default:
-      break;
-  }
+      throw new Error(`Unknown action type: ${action.type}`);  }
 
   result.push(current);
  }
+ return result;
 }
 
 module.exports = transformStateWithClones;
