@@ -33,7 +33,7 @@ test('Should create a new object with multiple added properties', () => {
       {
         name: 'Jim', hello: 'world',
       },
-    ]);
+    ]); 
 
   expect(state)
     .toEqual({});
