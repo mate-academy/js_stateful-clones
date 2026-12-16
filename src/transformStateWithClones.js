@@ -7,36 +7,32 @@
  * @return {Object[]}
  */
 function transformStateWithClones(state, actions) {
-  const transformationsLogsList = [];
-  const ADD_PROPERTIES = 'addProperties';
-  const REMOVE_PROPERTIES = 'removeProperties';
-  const CLEAR = 'clear';
+  const actionsHistory = [];
 
-  let transformingObject = { ...state };
+  let currentState = state;
 
   for (const action of actions) {
-    switch (action.type) {
-      case ADD_PROPERTIES:
-        Object.assign(transformingObject, action.extraData);
-        break;
+    let nextState = { ...currentState };
 
-      case REMOVE_PROPERTIES:
+    switch (action.type) {
+      case 'addProperties':
+        Object.assign(nextState, action.extraData);
+        break;
+      case 'removeProperties':
         for (const key of action.keysToRemove) {
-          delete transformingObject[key];
+          delete nextState[key];
         }
         break;
-
-      case CLEAR:
-        transformingObject = {};
+      case 'clear':
+        nextState = {};
         break;
-
       default:
-        break;
+        throw new Error(`Unknown action type: ${action.type}`);
     }
-    transformationsLogsList.push({ ...transformingObject });
+    actionsHistory.push(nextState);
+    currentState = nextState;
   }
 
-  return transformationsLogsList;
+  return actionsHistory;
 }
-
 module.exports = transformStateWithClones;
