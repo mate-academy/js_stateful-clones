@@ -31,6 +31,9 @@ function transformStateWithClones(state, actions) {
         }
 
         break;
+
+      default:
+        throw new Error(`Unsupported action type: ${action.type}`);
     }
 
     history.push({ ...currentState });
