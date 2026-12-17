@@ -19,7 +19,7 @@ function transformStateWithClones(state, actions) {
 
     switch (item.type) {
       case 'addProperties':
-        transformStates.push({ ...prevState, ...item.extraData });
+        currentState = { ...prevState, ...item.extraData };
         break;
 
       case 'removeProperties':
@@ -28,16 +28,16 @@ function transformStateWithClones(state, actions) {
         for (const key of item.keysToRemove) {
           delete currentState[key];
         }
-        transformStates.push(currentState);
         break;
 
       case 'clear':
-        transformStates.push({});
+        currentState = {};
         break;
 
       default:
-        break;
+        throw new Error(`Unknown action type: ${item.type}`);
     }
+    transformStates.push(currentState);
   }
 
   return transformStates;
