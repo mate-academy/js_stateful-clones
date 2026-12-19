@@ -35,7 +35,7 @@ const history = [];
       }
 
       default:
-        break;
+        throw new Error(`Unsupported action type: ${action.type}`);
     }
 
     history.push(currentState);
