@@ -22,6 +22,9 @@ function transformStateWithClones(state, actions) {
           delete currentState[key];
         }
         break;
+
+      default:
+        throw new Error(`Unsupported action type: ${action.type}`);
     }
 
     stateHistory.push({ ...currentState });
