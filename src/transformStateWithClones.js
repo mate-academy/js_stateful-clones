@@ -7,22 +7,24 @@
  * @return {Object[]}
  */
 function transformStateWithClones(state, actions) {
-  let copy = { ...state };
+  let stateCopy = { ...state };
   const result = [];
 
   for (const action of actions) {
+    stateCopy = { ...stateCopy };
+
     if (action.type === 'addProperties') {
       for (const key in action.extraData) {
-        copy[key] = action.extraData[key];
+        stateCopy[key] = action.extraData[key];
       }
     } else if (action.type === 'removeProperties') {
       for (const key of action.keysToRemove) {
-        delete copy[key];
+        delete stateCopy[key];
       }
     } else if (action.type === 'clear') {
-      copy = {};
+      stateCopy = {};
     }
-    result.push({ ...copy });
+    result.push(stateCopy);
   }
 
   return result;
