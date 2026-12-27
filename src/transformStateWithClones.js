@@ -1,35 +1,40 @@
+'use strict';
+
 /**
- * @typedef {Object} Action
- * @property {string} type
- * @property {Object} [extraData]
- * @property {string[]} [keysToRemove]
- *
  * @param {Object} state
- * @param {Action[]} actions
+ * @param {Object[]} actions
  *
  * @returns {Object[]}
  */
 function transformStateWithClones(state, actions) {
-  const clones = [];
   let current = Object.assign({}, state);
 
-  for (const action of actions) {
-    if (action.type === 'addProperties') {
-      current = Object.assign({}, current, action.extraData);
-    } else if (action.type === 'removeProperties') {
-      current = Object.assign({}, current);
+  return actions.map((action) => {
+    switch (action.type) {
+      case 'addProperties':
+        current = Object.assign({}, current, action.extraData);
+        break;
 
-      for (const key of action.keysToRemove) {
-        delete current[key];
+      case 'removeProperties': {
+        current = Object.assign({}, current);
+
+        for (const key of action.keysToRemove) {
+          delete current[key];
+        }
+
+        break;
       }
-    } else if (action.type === 'clear') {
-      current = {};
+
+      case 'clear':
+        current = {};
+        break;
+
+      default:
+        throw new Error(`Unknown action type: ${action.type}`);
     }
 
-    clones.push(current);
-  }
-
-  return clones;
+    return current;
+  });
 }
 
 module.exports = transformStateWithClones;
