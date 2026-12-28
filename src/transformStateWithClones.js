@@ -6,6 +6,9 @@
  *
  * @return {Object[]}
  */
+
+// write code here
+
 function transformStateWithClones(state, actions) {
   const history = [];
   let currentState = { ...state };
