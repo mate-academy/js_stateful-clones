@@ -27,6 +27,9 @@ function transformStateWithClones(state, actions) {
       case 'clear':
         current = {};
         break;
+
+      default:
+        throw new Error(`Tipo de ação não suportado: ${action.type}`);
     }
 
     history.push(current);

@@ -194,6 +194,13 @@ test('Should not fails when calling clear for an empty state', () => {
     .toEqual({});
 });
 
+test('Should throw an error for an unsupported action type', () => {
+  expect(() => transformStateWithClones({}, [
+    { type: 'unsupported' },
+  ]))
+    .toThrow('Tipo de ação não suportado: unsupported');
+});
+
 test('Should handle multiple types', () => {
   const state = {
     foo: 'bar', bar: 'foo',
