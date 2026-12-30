@@ -1,5 +1,5 @@
+'use strict';
 
-/
 /**
  * @param {Object} state
  * @param {Object[]} actions
@@ -42,4 +42,3 @@ function transformStateWithClones(state, actions) {
 }
 
 module.exports = transformStateWithClones;
-
