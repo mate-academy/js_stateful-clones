@@ -45,7 +45,7 @@ function transformStateWithClones(state, actions) {
         break;
 
       default:
-        continue;
+        throw new Error(`Unhandled action: "${type}"`);
     }
   }
 
