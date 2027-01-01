@@ -8,21 +8,23 @@
  */
 function transformStateWithClones(state, actions) {
   const stateHistory = [];
-  let currentState = { ...state };
+  let currentState = state;
 
   for (const { type, extraData, keysToRemove } of actions) {
+    let nextState = { ...currentState };
+
     switch (type) {
       case 'clear':
-        currentState = {};
+        nextState = {};
         break;
 
       case 'addProperties':
-        Object.assign(currentState, extraData);
+        nextState = { ...nextState, ...extraData };
         break;
 
       case 'removeProperties':
         for (const key of keysToRemove) {
-          delete currentState[key];
+          delete nextState[key];
         }
         break;
 
@@ -30,7 +32,8 @@ function transformStateWithClones(state, actions) {
         throw new Error(`Unknown action type: ${type}`);
     }
 
-    stateHistory.push({ ...currentState });
+    stateHistory.push(nextState);
+    currentState = nextState;
   }
 
   return stateHistory;
