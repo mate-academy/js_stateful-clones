@@ -27,7 +27,7 @@ function transformStateWithClones(state, actions) {
         currentState = {};
         break;
       default:
-        break;
+        throw new Error(`Unknown action type: ${action.type}`);
     }
 
     result.push({ ...currentState });
